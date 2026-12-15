@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "cee7c9947930529f45b0edb406cfd37baad2fe97706c4edd22df3da5e8588ff7",
-      "source": {
-        "revision": "3f3a4df6ade70d03a6d3a642caf4e7caff1290e9",
-        "path": "README.md",
-        "sha256": "b42015d9c1040d9dd08074423653b249120bd9d88146fbc56437e5d423df0a8c",
-        "authors": [
-          "Paul Erdős",
-          "Richard R. Hall"
-        ],
-        "locator": "第 2 节，印本第 481 页，定理 3 后第一项猜想。",
-        "prior_credit": "Erdős 和 Hall 提出原问，并在定理 3 给出迭代对数上界。Colin Snyder 给出完整肯定解答，明确指数为二千零四十八分之一。Will Blair 托管和核查固定 Lean 文件。"
-      },
       "reading": {
         "en": {
           "statement": "For positive integers $k,n$, let $t_k(n)$ be the least positive integer $m$ for which\n$$\nn\\mid\\prod_{j=0}^{k-1}(m+j).\n$$\n\nFor a real cutoff $x\\ge 1$, write $S_k(x)=\\sum_{1\\le n\\le x}t_k(n)$, with integer $n$.\n\nDoes there exist a fixed real $\\alpha>0$ such that\n$$\n\\frac{S_2(x)}{x}=O\\!\\left(\\frac{x}{(\\log x)^\\alpha}\\right)\n\\quad\\text{as }x\\to+\\infty?\n$$",
@@ -36,7 +23,44 @@
           "title": "埃尔德什–霍尔关于两个连续因子的最小起点均值的正对数幂节省猜想（E394）",
           "value": "它精确刻画两个连续因子的最小起点均值能否获得固定的对数幂节省。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=1 时最小起点为 1。求和从 1 开始。定理只在最终区间约束，有限截点处的取整、空和以及 log 1 为零均不改变命题。",
+        "correspondence": {
+          "conclusion": "冻结 Target.lean 第 12–14 行要求 S₂(x) = O(x²/(log x)^α)。对每个足够大的 x 除以正数 x 即回到原刊均值，乘回 x 给出逆向推导。",
+          "correspondence": "量词次序为存在 α>0、存在常数 C 与阈值 X、对所有实数 x≥X。若印本截点只读作整数，令 N=⌊x⌋，由 S₂(x)=S₂(N)、N/x→1、log N/log x→1 得到同一实尺度。",
+          "definitions": "冻结 Target.lean 第 6–10 行把正起点整除条件写成自然数集合的 sInf，并在实数截点上对 1 至自然数取整闭区间求和。",
+          "hypotheses": "在所用范围 k、n 为正整数，指数为一次选定的正实数，截点趋于正无穷。最终区间可取 x>1，使 x 和自然对数均为正。",
+          "reviewer": "site-review-TLPUjztqJM0vEv1LfNePQ61TiaAKiRIZiCWAILQqC5A",
+          "scope": "审查对象是定理 3 后存在固定正指数的第一问。任意指数上界、式（3）与阶乘式（1）用于识别相邻问题。冻结文件作语义核读，题仓 CI 验证另有回执。",
+          "source_statement": "ErHa78 §2 印本第 481 页（PDF 第 3 页）页首定义 t_k，定理 3 后以 “We conjecture that for some fixed” 开头的第一项猜想提出固定正指数的上界。对应冻结稿第 5–16、42–53 行。"
+        },
+        "dependencies": "目标文件导入 Mathlib。语义对应使用自然数良序、有限积与闭区间和、实数取整、自然对数和 atTop 上的大 O。Snyder 的外部证明用于归功与答案方向。",
+        "domains": "连续整数及被除数取自然数，实际 k=2、n≥1、m≥1。求和值与指数和截点在实数中解释，Real.log 为自然对数。",
+        "evidence": {
+          "audit_sha256": "b84bdbbb11e9e72c16f10c8bf85432bebf24560ae26acfbf29763a94a5dcf6b6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c878d537d1f1e0db8bee85bf55a356384874f07989e2e88983ab6c88f0f79c56"
+        },
+        "nonvacuity": "任意 n≥1 取 m=n 即满足 k≥1 的整除条件。x≥1 时和含 n=1 项，x>1 时比较函数 x²/(log x)^α 严格为正。",
+        "preparer": "site-publication-3f3a4df6ade70d03a6d3a642caf4e7caff1290e9",
+        "reviewer": "site-review-TLPUjztqJM0vEv1LfNePQ61TiaAKiRIZiCWAILQqC5A",
+        "source_sha256": "b42015d9c1040d9dd08074423653b249120bd9d88146fbc56437e5d423df0a8c",
+        "target_digest": "cee7c9947930529f45b0edb406cfd37baad2fe97706c4edd22df3da5e8588ff7"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Richard R. Hall"
+        ],
+        "locator": "第 2 节，印本第 481 页，定理 3 后第一项猜想。",
+        "path": "README.md",
+        "prior_credit": "Erdős 和 Hall 提出原问，并在定理 3 给出迭代对数上界。Colin Snyder 给出完整肯定解答，明确指数为二千零四十八分之一。Will Blair 托管和核查固定 Lean 文件。",
+        "revision": "3f3a4df6ade70d03a6d3a642caf4e7caff1290e9",
+        "sha256": "b42015d9c1040d9dd08074423653b249120bd9d88146fbc56437e5d423df0a8c"
+      },
+      "state": "ready",
+      "target_digest": "cee7c9947930529f45b0edb406cfd37baad2fe97706c4edd22df3da5e8588ff7"
     }
   }
 }
