@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "起点 0 被严格排除，故不会因乘积为零给出平凡解。n=1 时 m=1 合法且最小。",
+      "clause": "least-positive-start",
+      "conclusion": "非空自然数集合的 sInf 是其最小元素，所得 erdos394LeastStart 对所用输入逐点等于印本的 t_k(n)。",
+      "definitions": "自然数 range k 恰枚举 0 至 k−1，故乘积从 m 开始，到 m+k−1 为止，整除方向是 n 整除这个乘积。",
+      "dependencies": "此条对应依赖自然数良序以及 Finset.range 的上下界语义。给出 m=n 后无需以任何猜想保证存在性。",
+      "hypotheses": "正性由集合条件 0 < m 表达。目标只以 k=2 且 n≥1 调用，满足正长度及正被除数的约定。",
+      "nonvacuity": "对 n≥1 且 k≥1，m=n 给出一个可行起点，因为乘积含 j=0 对应的第一因子 n。",
+      "quantifiers": "对每个正整数 k 和 n，在所有正整数 m 中选满足条件的最小值，求值范围保留原刊页首定义。",
+      "scope_and_credit": "出处为 Erdős–Hall 第 481 页页首定义。冻结稿第 5–8、42–45 行与 Target.lean 第 6–7 行同义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=1 时只含 n=1 项，非整数 x 的和等于取整后的和，整数截点 x 则包含 n=x 项。",
+      "clause": "real-cutoff-sum",
+      "conclusion": "求和给出印本均值的分子 S_k(x)，且固定目标取 k=2。整数范围与双语题面第 10、47 行一致。",
+      "definitions": "自然数取整满足 n≤x 等价于 n≤⌊x⌋。Finset.Icc 含两端点，转成实数的 t 值直接相加。",
+      "dependencies": "此步使用自然数取整、Finset 闭区间和及自然数到实数的保序嵌入，并复用前一条的逐点等价。",
+      "hypotheses": "冻结目标在 x 趋于正无穷时使用该和，因而可取截点至少为 1。后续大 O 使用统一的最终阈值。",
+      "nonvacuity": "任意 x≥1，求和区间包含 n=1 且该项等于 1，故总和正，绝对值可按非负值解释。",
+      "quantifiers": "每个实数 x≥1 取所有正整数 n≤x 求和。求和取全体合格指标，截止点可为任意实数。",
+      "scope_and_credit": "原刊第 481 页定理 3 的 ∑_{n≤x} 与正整数习惯范围一致。冻结 Target.lean 第 9–10 行写明取整。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "α=0 被明确排除。指数允许为非整数。x>1 时实对数为正，可以使用指数运算的通常法则。",
+      "clause": "fixed-positive-exponent",
+      "conclusion": "Lean 在大 O 谓词之外量化 α，所以证明给出同一个见证，否证则排除所有固定的正指数见证。",
+      "definitions": "指数在 Lean 中为 ℝ，通过 0 < α 明确取正。实数自然对数的实指数幂表示原刊的对数幂。",
+      "dependencies": "此条核对只需实数存在量词与严格序。证明方向另对照 Blair 仓固定 Defs.lean 第 27–31 行和 FirstQuestion.lean 第 134–157 行。",
+      "hypotheses": "对指数的严格前提是 α>0。原文同句后半部的 α<log 2 对应另一个全称主张。",
+      "nonvacuity": "正实指数的选择域非空。固定的 Snyder 证明明确取 α=1/2048，并给出覆盖最终实截点的估计。",
+      "quantifiers": "存在一个固定的正实数 α，选定后由同一个 α 约束所有足够大的截点。常数和阈值可依赖 α。",
+      "scope_and_credit": "印本定理 3 后第一问由 Erdős 和 Hall 提出。指数 1/2048 是 Colin Snyder 的后续证明所选见证。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "整数和实数截点间可用 N=⌊x⌋ 转换，因为 N/x 与 log N/log x 均趋于 1。x=1 不影响 atTop。",
+      "clause": "all-large-cutoffs-big-o",
+      "conclusion": "乘 x 将印本的 O(x/(log x)^α) 均值估计变成 O(x²/(log x)^α) 总和估计，除以 x 得逆向。",
+      "definitions": "Lean 的 =O[atTop] 以范数给出最终支配。S₂(x) 非负，最终比较函数严格正，故可写成普通上界。",
+      "dependencies": "使用渐近大 O 的最终范数界、实数正性和自然对数。Snyder 的 FirstQuestion.lean 第 36–43、134–157 行明确从网格推进至全部实截点。",
+      "hypotheses": "取 X>1 使 x 和 log x 均为正。固定 α 后，x 的正性允许在均值和总和的上界间乘除而保持不等式。",
+      "nonvacuity": "比较尺度为正且每个最终实截点都受约束。单个截点、有限样本和未经补足的子序列均无法充当最终估计。",
+      "quantifiers": "给定 α 后，存在有限常数 C 与阈值 X，使对每个实数 x≥X 均有 S₂(x)≤C x²/(log x)^α。",
+      "scope_and_credit": "冻结稿第 12–24、49–57 行和 Target.lean 第 12–14 行对应印本第一问。Palomar 记录、式（3）和阶乘问各有各自的尺度。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c878d537d1f1e0db8bee85bf55a356384874f07989e2e88983ab6c88f0f79c56",
+  "repository": "lean4human/L4H-20261215-021932-8EC2-ErdosHallPositiveLogarithmicSavingForLeastStarts",
+  "reviewer_operation": "site-review-TLPUjztqJM0vEv1LfNePQ61TiaAKiRIZiCWAILQqC5A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第 481 页先定义正起点 t_k(n)，再由定理 3 对 (1/x)∑_{n≤x}t₂(n) 的估计引出存在固定 α>0 的猜想。冻结定义逐项保留起点正性、整除、连续因子长度、正整数求和和全部最终实截点。乘除正数 x 建立双向等价，整数截点也可由取整及比较函数的渐近等价双向转换。故证明冻结命题肯定该原问，证明其否定即否定原问。印本随后的任意指数猜想、式（3）与前面的阶乘式（1）各有独立量词和结论。Snyder 的固定声明给出第一问的肯定方向，Palomar 的否证针对任意指数的更强命题。",
+  "source_digest": "b42015d9c1040d9dd08074423653b249120bd9d88146fbc56437e5d423df0a8c",
+  "target_id": "proposition"
+}
