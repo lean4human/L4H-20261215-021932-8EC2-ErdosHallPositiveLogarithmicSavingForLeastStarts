@@ -23,6 +23,43 @@ Paul Erdős and Richard R. Hall, On some unconventional problems on the divisors
 
 The logarithm is natural. The implied constant and threshold may depend on $\alpha$. The Lean target uses the equivalent bound on $S_2(x)$ obtained by multiplying by $x$.
 
+## Source attribution
+
+Authors: Paul Erdős, Richard R. Hall
+
+Location: 第 2 节，印本第 481 页，定理 3 后第一项猜想。
+
+Erdős 和 Hall 提出原问，并在定理 3 给出迭代对数上界。Colin Snyder 给出完整肯定解答，明确指数为二千零四十八分之一。Will Blair 托管和核查固定 Lean 文件。
+
+Previous manuscript commit: `5e16757f84ebc3351eb9e362776b2296fe672ce3`
+
+## 中文题名
+
+埃尔德什–霍尔关于两个连续因子的最小起点均值的正对数幂节省猜想（E394）
+
+## 中文题面
+
+对正整数 $k,n$，令 $t_k(n)$ 为满足下列整除条件的最小正整数 $m$。
+$$
+n\mid\prod_{j=0}^{k-1}(m+j).
+$$
+
+对实数截点 $x\ge 1$，记 $S_k(x)=\sum_{1\le n\le x}t_k(n)$，其中 $n$ 取整数。
+
+是否存在固定实数 $\alpha>0$，使得
+$$
+\frac{S_2(x)}{x}=O\!\left(\frac{x}{(\log x)^\alpha}\right)
+\quad(x\to+\infty)?
+$$
+
+## 中文假设
+
+$\log$ 表示自然对数。大 O 的常数和阈值可以依赖于 $\alpha$。Lean 目标写成乘以 $x$ 后的等价总和上界。
+
+## 中文来源说明
+
+保罗·埃尔德什、理查德·R. 霍尔，《关于整数约数的若干非常规问题》，《澳大利亚数学会会刊》A 辑第 25 卷（1978 年），第 479–485 页。 第 2 节，印本第 481 页，定理 3 后第一项猜想。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
